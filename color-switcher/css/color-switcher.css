@@ -1,0 +1,8 @@
+.tm-color-switcher,
+.tm-purchase-floating-box,
+#style-switcher {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}

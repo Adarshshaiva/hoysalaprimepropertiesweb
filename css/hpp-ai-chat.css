@@ -1,0 +1,619 @@
+/* ==========================================================================
+   Hoysala Prime Properties (HPP) - Floating WhatsApp & AI Voice Chat Widget
+   ========================================================================== */
+
+:root {
+    --hpp-gold: #dfbb42;
+    --hpp-gold-dark: #c5a133;
+    --hpp-gold-rgb: 223, 187, 66;
+    --hpp-dark: #121316;
+    --hpp-dark-card: #1c1e22;
+    --hpp-wa-green: #25D366;
+    --hpp-wa-green-dark: #1ebc57;
+}
+
+/* Perfectly stacked layout on the right side:
+   Top: Scroll-to-Top (appears on scroll, cleanly above WhatsApp)
+   Middle: WhatsApp
+   Bottom: Ask HPP Pill
+*/
+.back-to-top-wrapper {
+    right: 28px !important;
+    left: auto !important;
+    bottom: 0;
+    z-index: 99980 !important;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.back-to-top-wrapper.back-to-top-btn-show {
+    visibility: visible !important;
+    opacity: 1 !important;
+    bottom: 148px !important; /* Stacked right above WhatsApp without merging */
+}
+
+/* Floating Trigger Container */
+.hpp-floating-widget-container {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 99990;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    pointer-events: auto;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* WhatsApp Floating Button */
+.hpp-wa-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--hpp-wa-green);
+    color: #ffffff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45);
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+    position: relative;
+    margin-right: 2px;
+}
+
+.hpp-wa-btn:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.6);
+    color: #ffffff !important;
+}
+
+.hpp-wa-btn svg {
+    width: 32px;
+    height: 32px;
+    fill: #ffffff;
+}
+
+.hpp-wa-tooltip {
+    position: absolute;
+    right: 66px;
+    background: #1f2429;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(8px);
+    transition: all 0.2s ease;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.hpp-wa-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -5px;
+    transform: translateY(-50%);
+    border-width: 5px 0 5px 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent #1f2429;
+}
+
+.hpp-wa-btn:hover .hpp-wa-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* "Ask HPP" Pill Button (matches uploaded screenshot) */
+.hpp-ask-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #000000;
+    color: #ffffff;
+    padding: 5px 18px 5px 6px;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease, background 0.2s ease, border-color 0.2s ease;
+    user-select: none;
+    outline: none;
+}
+
+.hpp-ask-pill-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+    background: #111111;
+    border-color: rgba(223, 187, 66, 0.6);
+}
+
+.hpp-ask-pill-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.hpp-ask-pill-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.hpp-ask-pill-text {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+}
+
+/* AI Chat Drawer / Modal */
+.hpp-chat-modal {
+    position: fixed;
+    right: 24px;
+    bottom: 95px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 570px;
+    max-height: calc(100vh - 120px);
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.08);
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transform-origin: bottom right;
+    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.hpp-chat-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* Chat Header */
+.hpp-chat-header {
+    background: linear-gradient(135deg, #141518 0%, #20232a 100%);
+    color: #ffffff;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--hpp-gold);
+    flex-shrink: 0;
+}
+
+.hpp-chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hpp-chat-header-avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #2a2e36;
+    border: 2px solid var(--hpp-gold);
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.hpp-chat-header-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.hpp-online-badge {
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid #141518;
+}
+
+.hpp-chat-title-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.hpp-chat-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+}
+
+.hpp-chat-status {
+    font-size: 11px;
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.hpp-chat-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    animation: hpp-pulse 2s infinite;
+}
+
+@keyframes hpp-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.hpp-chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hpp-header-icon-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease, color 0.2s ease;
+    outline: none;
+}
+
+.hpp-header-icon-btn:hover {
+    background: rgba(223, 187, 66, 0.25);
+    color: var(--hpp-gold);
+}
+
+.hpp-header-icon-btn.muted {
+    color: #ef4444;
+}
+
+.hpp-header-icon-btn.speaking {
+    color: var(--hpp-gold);
+    background: rgba(223, 187, 66, 0.25);
+    animation: hpp-speaking-pulse 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes hpp-speaking-pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(223, 187, 66, 0.4); }
+    100% { transform: scale(1.1); box-shadow: 0 0 0 6px rgba(223, 187, 66, 0); }
+}
+
+/* Chat Messages Area */
+.hpp-chat-messages {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+.hpp-chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+.hpp-chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hpp-chat-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* Message Bubbles */
+.hpp-msg {
+    display: flex;
+    gap: 8px;
+    max-width: 88%;
+    animation: hpp-fadeInUp 0.22s ease-out;
+}
+
+@keyframes hpp-fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hpp-msg.hpp-ai {
+    align-self: flex-start;
+}
+
+.hpp-msg.hpp-user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.hpp-msg-bubble {
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.hpp-msg.hpp-ai .hpp-msg-bubble {
+    background: #ffffff;
+    color: #1e293b;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.hpp-msg.hpp-user .hpp-msg-bubble {
+    background: #111418;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.hpp-msg-bubble strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.hpp-msg.hpp-user .hpp-msg-bubble strong {
+    color: var(--hpp-gold);
+}
+
+.hpp-msg-time {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 4px;
+    text-align: right;
+}
+
+/* Quick Suggestion Chips */
+.hpp-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.hpp-chip {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.hpp-chip:hover {
+    background: var(--hpp-gold);
+    color: #111111;
+    border-color: var(--hpp-gold);
+    transform: translateY(-1px);
+}
+
+/* Typing Indicator */
+.hpp-typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    width: fit-content;
+}
+
+.hpp-typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #94a3b8;
+    border-radius: 50%;
+    animation: hpp-bounce 1.4s infinite ease-in-out both;
+}
+
+.hpp-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.hpp-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes hpp-bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* Chat Input Bar */
+.hpp-chat-input-area {
+    padding: 10px 14px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.hpp-chat-input-wrapper {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.hpp-chat-input {
+    width: 100%;
+    padding: 10px 38px 10px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 24px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit;
+    background: #f8fafc;
+}
+
+.hpp-chat-input:focus {
+    border-color: var(--hpp-gold);
+    box-shadow: 0 0 0 3px rgba(223, 187, 66, 0.18);
+    background: #ffffff;
+}
+
+/* Voice Mic Button */
+.hpp-voice-btn {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    color: #475569;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    outline: none;
+}
+
+.hpp-voice-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.hpp-voice-btn.recording {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+    animation: hpp-pulse-record 1.2s infinite;
+}
+
+@keyframes hpp-pulse-record {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* Send Button */
+.hpp-send-btn {
+    background: #111418;
+    border: none;
+    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+    outline: none;
+}
+
+.hpp-send-btn:hover {
+    background: var(--hpp-gold);
+    color: #111418;
+    transform: scale(1.06);
+}
+
+/* Footer note */
+.hpp-chat-footer-note {
+    font-size: 10px;
+    color: #94a3b8;
+    text-align: center;
+    padding: 4px 10px 8px;
+    background: #ffffff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .hpp-floating-widget-container {
+        right: 16px;
+        bottom: 16px;
+        gap: 10px;
+    }
+    
+    .hpp-wa-btn {
+        width: 44px;
+        height: 44px;
+        margin-right: 0;
+    }
+
+    .hpp-wa-btn svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .hpp-ask-pill-btn {
+        padding: 4px 14px 4px 5px;
+    }
+
+    .hpp-ask-pill-avatar {
+        width: 28px;
+        height: 28px;
+    }
+
+    .hpp-ask-pill-text {
+        font-size: 13px;
+    }
+
+    .back-to-top-wrapper {
+        right: 18px !important;
+    }
+
+    .back-to-top-wrapper.back-to-top-btn-show {
+        bottom: 130px !important;
+    }
+
+    .back-to-top-btn {
+        width: 38px !important;
+        height: 38px !important;
+        line-height: 38px !important;
+    }
+
+    .hpp-chat-modal {
+        right: 12px;
+        left: 12px;
+        bottom: 74px;
+        width: auto;
+        max-width: none;
+        height: 80vh;
+        max-height: 540px;
+    }
+}

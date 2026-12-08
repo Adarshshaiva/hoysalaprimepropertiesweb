@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Hoysala Prime Properties | Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/fontawesome.css" rel="stylesheet" />
+    <link href="css/hpp-admin.css" rel="stylesheet" />
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon" />
+</head>
+
+<body>
+    <div class="hpp-admin-shell">
+        <!-- Admin Sidebar -->
+        <aside class="hpp-admin-sidebar" id="hpp-admin-sidebar">
+            <div class="hpp-sidebar-brand">
+                <a href="index.html" title="View Live Website">
+                    <img src="images/logo3.png" alt="Hoysala Prime Properties" />
+                </a>
+                <span class="hpp-admin-badge">Admin</span>
+            </div>
+
+            <div class="hpp-sidebar-scroll">
+                <div class="hpp-nav-group-label">Dashboard</div>
+                <ul class="hpp-admin-nav">
+                    <li>
+                        <button type="button" class="hpp-admin-nav-btn active" data-view="overview">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-gauge-high"></i>
+                                <span>Overview</span>
+                            </span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="hpp-nav-group-label">Projects Manager</div>
+                <ul class="hpp-admin-nav">
+                    <li>
+                        <button type="button" class="hpp-admin-nav-btn" data-view="ongoing">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-building-circle-check"></i>
+                                <span>Ongoing Projects</span>
+                            </span>
+                            <span class="hpp-nav-count" id="nav-count-ongoing">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="hpp-admin-nav-btn" data-view="upcoming">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-rocket"></i>
+                                <span>Upcoming Projects</span>
+                            </span>
+                            <span class="hpp-nav-count" id="nav-count-upcoming">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="hpp-nav-group-label">Media &amp; Reports</div>
+                <ul class="hpp-admin-nav">
+                    <li>
+                        <button type="button" class="hpp-admin-nav-btn" data-view="gallery">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-images"></i>
+                                <span>Gallery &amp; Albums</span>
+                            </span>
+                            <span class="hpp-nav-count" id="nav-count-albums">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="hpp-admin-nav-btn" data-view="contacts">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-file-invoice"></i>
+                                <span>Contact Reports</span>
+                            </span>
+                            <span class="hpp-nav-count" id="nav-count-contacts">0</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="hpp-admin-nav-btn" data-view="testimonials">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-star"></i>
+                                <span>Testimonials</span>
+                            </span>
+                            <span class="hpp-nav-count" id="nav-count-testimonials">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="hpp-nav-group-label">Live Website</div>
+                <ul class="hpp-admin-nav">
+                    <li>
+                        <a href="index.html" target="_blank" class="hpp-admin-nav-btn">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Home Page</span>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square small"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="page-ongoing-projects.html" target="_blank" class="hpp-admin-nav-btn">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-external-link-alt"></i>
+                                <span>Ongoing Page</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="page-upcoming-projects.html" target="_blank" class="hpp-admin-nav-btn">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-external-link-alt"></i>
+                                <span>Upcoming Page</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="page-gallery.html" target="_blank" class="hpp-admin-nav-btn">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-external-link-alt"></i>
+                                <span>Gallery Page</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="page-contact.html" target="_blank" class="hpp-admin-nav-btn">
+                            <span class="hpp-admin-nav-left">
+                                <i class="fa-solid fa-external-link-alt"></i>
+                                <span>Contact Page</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="hpp-sidebar-footer">
+                <div class="d-flex align-items-center justify-content-between">
+                    <span>Hoysala Prime CMS</span>
+                    <button type="button" id="btn-reset-demo" class="btn btn-sm btn-outline-secondary text-light border-secondary py-0 px-2" style="font-size: 11px;" title="Restore default demo data">Reset</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="hpp-admin-main">
+            <!-- Topbar -->
+            <header class="hpp-admin-topbar">
+                <div class="hpp-topbar-left">
+                    <button type="button" class="hpp-mobile-menu-btn" id="hpp-mobile-toggle" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="hpp-page-heading">
+                        <h1 id="topbar-title">Dashboard Overview</h1>
+                        <p id="topbar-subtitle">Manage projects, gallery albums &amp; customer contact reports</p>
+                    </div>
+                </div>
+
+                <div class="hpp-topbar-actions">
+                    <button type="button" class="hpp-btn-outline" id="btn-firebase-status" title="Configure Firebase Firestore Sync">
+                        <i class="fa-solid fa-fire"></i>
+                        <span id="firebase-status-label">Connect Firebase</span>
+                    </button>
+                    <button type="button" class="hpp-btn-outline" id="quick-add-album-btn">
+                        <i class="fa-solid fa-folder-plus"></i>
+                        <span>New Album</span>
+                    </button>
+                    <button type="button" class="hpp-btn-gold" id="quick-add-project-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add New Project</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Container -->
+            <div class="hpp-admin-content">
+
+                <!-- 1. OVERVIEW VIEW -->
+                <section id="view-overview" class="hpp-admin-view active">
+                    <div class="hpp-kpi-grid">
+                        <div class="hpp-kpi-card">
+                            <div>
+                                <div class="hpp-kpi-label">Ongoing Projects</div>
+                                <div class="hpp-kpi-value" id="kpi-ongoing">0</div>
+                                <div class="hpp-kpi-sub"><i class="fa-solid fa-check-circle me-1"></i> Active Layouts</div>
+                            </div>
+                            <div class="hpp-kpi-icon" style="background: rgba(16, 185, 129, 0.12); color: #10b981;">
+                                <i class="fa-solid fa-building"></i>
+                            </div>
+                        </div>
+
+                        <div class="hpp-kpi-card">
+                            <div>
+                                <div class="hpp-kpi-label">Upcoming Projects</div>
+                                <div class="hpp-kpi-value" id="kpi-upcoming">0</div>
+                                <div class="hpp-kpi-sub" style="color: #3b82f6;"><i class="fa-solid fa-clock me-1"></i> Pre-Launch Pipeline</div>
+                            </div>
+                            <div class="hpp-kpi-icon" style="background: rgba(59, 130, 246, 0.12); color: #3b82f6;">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                        </div>
+
+                        <div class="hpp-kpi-card">
+                            <div>
+                                <div class="hpp-kpi-label">Gallery Albums</div>
+                                <div class="hpp-kpi-value" id="kpi-albums">0</div>
+                                <div class="hpp-kpi-sub" style="color: #b8911c;"><span id="kpi-photos-count">0</span> Total Photos</div>
+                            </div>
+                            <div class="hpp-kpi-icon" style="background: rgba(223, 187, 66, 0.18); color: #b8911c;">
+                                <i class="fa-solid fa-images"></i>
+                            </div>
+                        </div>
+
+                        <div class="hpp-kpi-card">
+                            <div>
+                                <div class="hpp-kpi-label">Contact Inquiries</div>
+                                <div class="hpp-kpi-value" id="kpi-contacts">0</div>
+                                <div class="hpp-kpi-sub" style="color: #ef4444;"><span id="kpi-contacts-new">0</span> New Pending</div>
+                            </div>
+                            <div class="hpp-kpi-icon" style="background: rgba(239, 68, 68, 0.12); color: #ef4444;">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Contact Reports Summary -->
+                    <div class="hpp-panel">
+                        <div class="hpp-panel-header">
+                            <h3 class="hpp-panel-title"><i class="fa-solid fa-file-invoice"></i> Recent Customer Contact Reports</h3>
+                            <button type="button" class="hpp-btn-outline" data-switch-view="contacts">View Full Report <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                        </div>
+                        <div class="hpp-table-wrap">
+                            <table class="hpp-report-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Phone &amp; Email</th>
+                                        <th>Subject</th>
+                                        <th>Source</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overview-contacts-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. ONGOING PROJECTS VIEW -->
+                <section id="view-ongoing" class="hpp-admin-view">
+                    <div class="hpp-panel">
+                        <div class="hpp-panel-header">
+                            <h3 class="hpp-panel-title"><i class="fa-solid fa-building-circle-check"></i> Ongoing Projects Directory</h3>
+                            <div class="d-flex gap-2">
+                                <a href="page-ongoing-projects.html" target="_blank" class="hpp-btn-outline"><i class="fa-solid fa-eye"></i> Preview Page</a>
+                                <button type="button" class="hpp-btn-gold btn-add-project-cat" data-cat="ongoing"><i class="fa-solid fa-plus"></i> Add Ongoing Project</button>
+                            </div>
+                        </div>
+                        <div class="hpp-panel-body">
+                            <div class="hpp-admin-project-grid" id="ongoing-projects-grid"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. UPCOMING PROJECTS VIEW -->
+                <section id="view-upcoming" class="hpp-admin-view">
+                    <div class="hpp-panel">
+                        <div class="hpp-panel-header">
+                            <h3 class="hpp-panel-title"><i class="fa-solid fa-rocket"></i> Upcoming Projects Directory</h3>
+                            <div class="d-flex gap-2">
+                                <a href="page-upcoming-projects.html" target="_blank" class="hpp-btn-outline"><i class="fa-solid fa-eye"></i> Preview Page</a>
+                                <button type="button" class="hpp-btn-gold btn-add-project-cat" data-cat="upcoming"><i class="fa-solid fa-plus"></i> Add Upcoming Project</button>
+                            </div>
+                        </div>
+                        <div class="hpp-panel-body">
+                            <div class="hpp-admin-project-grid" id="upcoming-projects-grid"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. GALLERY & ALBUMS VIEW -->
+                <section id="view-gallery" class="hpp-admin-view">
+                    <div class="hpp-albums-workspace">
+                        <!-- Left: Albums Selector -->
+                        <div class="hpp-panel mb-0">
+                            <div class="hpp-panel-header">
+                                <h3 class="hpp-panel-title"><i class="fa-solid fa-folder-open"></i> Albums</h3>
+                                <button type="button" class="hpp-btn-gold py-1 px-3" id="btn-open-album-modal" style="font-size: 12.5px;">
+                                    <i class="fa-solid fa-plus"></i> New Album
+                                </button>
+                            </div>
+                            <div class="hpp-panel-body" id="admin-albums-list"></div>
+                        </div>
+
+                        <!-- Right: Particular Album Photos Manager -->
+                        <div class="hpp-panel mb-0">
+                            <div class="hpp-panel-header">
+                                <div>
+                                    <h3 class="hpp-panel-title" id="selected-album-title"><i class="fa-solid fa-images"></i> Select an Album</h3>
+                                    <div class="text-muted small mt-1" id="selected-album-subtitle">Choose an album on the left to add or manage its photos</div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="hpp-btn-outline text-danger py-1 px-3" id="btn-delete-selected-album" style="font-size: 12.5px; display: none;">
+                                        <i class="fa-solid fa-trash"></i> Delete Album
+                                    </button>
+                                    <a href="page-gallery.html" target="_blank" class="hpp-btn-outline py-1 px-3" style="font-size: 12.5px;">
+                                        <i class="fa-solid fa-eye"></i> View Live Gallery
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="hpp-panel-body">
+                                <!-- Add Photos to Particular Album Box -->
+                                <div class="p-3 mb-4 rounded-4 border" style="background: #f8fafc;" id="add-photo-to-album-box">
+                                    <h5 class="h6 fw-bold mb-3"><i class="fa-solid fa-cloud-arrow-up me-2" style="color: #dfbb42;"></i>Add Photos to Selected Album</h5>
+                                    <div class="row g-3 align-items-end">
+                                        <div class="col-md-5">
+                                            <label class="hpp-form-label">Select Photos (Multiple Allowed)</label>
+                                            <input type="file" id="album-photo-files" class="hpp-form-control" accept="image/*" multiple />
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="hpp-form-label">Photo Caption / Label</label>
+                                            <input type="text" id="album-photo-caption" class="hpp-form-control" placeholder="e.g., Main Entrance Gate" />
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button type="button" class="hpp-btn-gold w-100 justify-content-center" id="btn-upload-album-photos">
+                                                <i class="fa-solid fa-plus"></i> Add Photos
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 pt-2 border-top d-flex flex-wrap align-items-center gap-2">
+                                        <span class="small text-muted fw-semibold">Or quick-add existing site photo:</span>
+                                        <select id="album-preset-photo" class="hpp-form-control" style="max-width: 240px; padding: 5px 10px; font-size: 12.5px;">
+                                            <option value="">-- Choose Image --</option>
+                                            <option value="images/resource/project1-1.jpg">Project Layout 1</option>
+                                            <option value="images/resource/project1-2.jpg">Project Layout 2</option>
+                                            <option value="images/resource/project1-3.jpg">Project Layout 3</option>
+                                            <option value="images/resource/project1-4.jpg">Project Layout 4</option>
+                                            <option value="images/resource/project-h1-1.jpg">Featured Enclave 1</option>
+                                            <option value="images/resource/project-h1-2.jpg">Featured Enclave 2</option>
+                                            <option value="images/resource/project-h1-3.jpg">Featured Enclave 3</option>
+                                            <option value="images/resource/about1-1.jpg">Villa Architecture</option>
+                                            <option value="images/resource/wcu1-1.jpg">Amenities View</option>
+                                        </select>
+                                        <button type="button" class="hpp-btn-outline py-1 px-3" id="btn-add-preset-photo" style="font-size: 12.5px;">Add Selected</button>
+                                    </div>
+                                </div>
+
+                                <!-- Photos Grid -->
+                                <div class="hpp-album-photos-grid" id="admin-album-photos-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. CONTACT REPORTS VIEW -->
+                <section id="view-contacts" class="hpp-admin-view">
+                    <div class="hpp-panel">
+                        <div class="hpp-panel-header">
+                            <h3 class="hpp-panel-title"><i class="fa-solid fa-file-invoice"></i> Customer Contact Form Report</h3>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <input type="search" id="contact-search-input" class="hpp-form-control" placeholder="Search name, phone, subject..." style="width: 220px; padding: 7px 12px; font-size: 13px;" />
+                                <select id="contact-status-filter" class="hpp-form-control" style="width: 140px; padding: 7px 12px; font-size: 13px;">
+                                    <option value="all">All Status</option>
+                                    <option value="New">New</option>
+                                    <option value="Contacted">Contacted</option>
+                                    <option value="Closed">Closed</option>
+                                </select>
+                                <button type="button" class="hpp-btn-dark" id="btn-export-contacts">
+                                    <i class="fa-solid fa-file-csv"></i> Export CSV
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hpp-table-wrap">
+                            <table class="hpp-report-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID &amp; Date</th>
+                                        <th>Customer Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Source</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contacts-report-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. TESTIMONIALS VIEW -->
+                <section id="view-testimonials" class="hpp-admin-view">
+                    <div class="hpp-panel">
+                        <div class="hpp-panel-header">
+                            <div>
+                                <h3 class="hpp-panel-title"><i class="fa-solid fa-star"></i> Customer Testimonials</h3>
+                                <div class="text-muted small mt-1">Synced live with Firebase &mdash; shown in the Home Page testimonial slider</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="index.html#hpp-testimonials-section" target="_blank" class="hpp-btn-outline"><i class="fa-solid fa-eye"></i> View on Home Page</a>
+                                <button type="button" class="hpp-btn-gold" id="btn-open-testimonial-modal"><i class="fa-solid fa-plus"></i> Add Testimonial</button>
+                            </div>
+                        </div>
+                        <div class="hpp-panel-body">
+                            <div class="hpp-admin-project-grid" id="testimonials-admin-grid"></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL 1: ADD / EDIT PROJECT -->
+    <div class="hpp-modal-backdrop" id="modal-project">
+        <div class="hpp-modal-box">
+            <div class="hpp-modal-top">
+                <h3 id="modal-project-heading">Add New Project</h3>
+                <button type="button" class="hpp-modal-x" data-close-modal="modal-project">&times;</button>
+            </div>
+            <form id="form-project" class="p-4">
+                <input type="hidden" id="proj-id" />
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Project Category *</label>
+                        <select id="proj-category" class="hpp-form-control" required>
+                            <option value="ongoing">Ongoing Project</option>
+                            <option value="upcoming">Upcoming Project</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Status Tag / Badge *</label>
+                        <input type="text" id="proj-tag" class="hpp-form-control" placeholder="e.g., Ready for Registration / Pre-Launch" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Project Name *</label>
+                        <input type="text" id="proj-title" class="hpp-form-control" placeholder="e.g., Hoysala Golden Enclave" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Location *</label>
+                        <input type="text" id="proj-location" class="hpp-form-control" placeholder="e.g., Vidhya Nagar, Hassan" required />
+                    </div>
+                    <div class="col-12">
+                        <label class="hpp-form-label">Project Description *</label>
+                        <textarea id="proj-description" class="hpp-form-control" rows="2" placeholder="Describe the layout, connectivity, and highlights..." required></textarea>
+                    </div>
+
+                    <!-- Image Selection / Upload -->
+                    <div class="col-md-7">
+                        <label class="hpp-form-label">Project Cover Photo (Upload or Preset)</label>
+                        <input type="file" id="proj-image-file" class="hpp-form-control mb-2" accept="image/*" />
+                        <select id="proj-image-preset" class="hpp-form-control">
+                            <option value="images/resource/project1-1.jpg">Preset: Modern Layout 1</option>
+                            <option value="images/resource/project1-2.jpg">Preset: Gated Community 2</option>
+                            <option value="images/resource/project1-3.jpg">Preset: Residential Sanctuary 3</option>
+                            <option value="images/resource/project1-4.jpg">Preset: Eco Plotted Layout 4</option>
+                            <option value="images/resource/project-h1-1.jpg">Preset: Highway Avenue 5</option>
+                            <option value="images/resource/project-h1-2.jpg">Preset: Heritage Greens 6</option>
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="hpp-form-label">Cover Preview</label>
+                        <div class="rounded-3 border overflow-hidden" style="height: 92px; background: #f8fafc;">
+                            <img id="proj-image-preview" src="images/resource/project1-1.jpg" alt="Preview" style="width: 100%; height: 100%; object-fit: cover;" />
+                        </div>
+                    </div>
+
+                    <!-- Project Carousel Photos (Multiple Photos for Slider) -->
+                    <div class="col-12">
+                        <div class="p-3 rounded-3 border" style="background: #f8fafc;">
+                            <label class="hpp-form-label mb-2"><i class="fa-solid fa-images me-1" style="color: #dfbb42;"></i> Project Photos for Detail Page Slider / Carousel</label>
+                            <div class="row g-2 align-items-center mb-2">
+                                <div class="col-md-5">
+                                    <input type="file" id="proj-gallery-files" class="hpp-form-control" accept="image/*" multiple />
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" id="proj-gallery-caption" class="hpp-form-control" placeholder="Caption (optional)" />
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="button" class="hpp-btn-dark w-100 justify-content-center" id="btn-upload-proj-photos" style="padding: 9px 12px;">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i> Add Photos
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="small text-muted fw-semibold">Or quick-add preset slide:</span>
+                                <select id="proj-gallery-preset" class="hpp-form-control" style="max-width: 220px; padding: 5px 10px; font-size: 12.5px;">
+                                    <option value="">-- Choose Image --</option>
+                                    <option value="images/resource/project1-1.jpg">Layout Elevation 1</option>
+                                    <option value="images/resource/project1-2.jpg">Gated Community 2</option>
+                                    <option value="images/resource/project1-3.jpg">Residential Zone 3</option>
+                                    <option value="images/resource/project1-4.jpg">Plotted Development 4</option>
+                                    <option value="images/resource/project-h1-1.jpg">Wide Asphalt Roads</option>
+                                    <option value="images/resource/project-h1-2.jpg">Highway Frontage</option>
+                                    <option value="images/resource/project-h1-3.jpg">Avenue Parks</option>
+                                    <option value="images/resource/about1-1.jpg">Villa Plots</option>
+                                    <option value="images/resource/wcu1-1.jpg">Amenities View</option>
+                                </select>
+                                <button type="button" class="hpp-btn-outline py-1 px-3" id="btn-add-proj-preset-photo" style="font-size: 12px;">Add Slide</button>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 mt-2" id="proj-gallery-preview-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Specs for View Documents Modal -->
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Plot Sizes</label>
+                        <input type="text" id="proj-spec-sizes" class="hpp-form-control" value="30×40, 30×50, 40×60 &amp; Corner Sites" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Approvals / Legal Status</label>
+                        <input type="text" id="proj-spec-approvals" class="hpp-form-control" value="100% DC Converted &amp; DTCP Approved" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Infrastructure &amp; Amenities</label>
+                        <input type="text" id="proj-spec-infra" class="hpp-form-control" value="40ft Asphalt Roads, UGD, Water &amp; Parks" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Bank Financing / Booking</label>
+                        <input type="text" id="proj-spec-bank" class="hpp-form-control" value="Up to 80% Loan (SBI, HDFC, Canara)" />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="hpp-form-label">Verified Documents List (One per line: Document Name | Description | Status)</label>
+                        <textarea id="proj-docs-text" class="hpp-form-control" rows="3" placeholder="DC Conversion Order | Certified residential conversion | Approved">DC Conversion Order | Certified by Deputy Commissioner | Approved
+DTCP Approved Layout Plan | Statutory layout with 40ft &amp; 30ft roads | Sanctioned
+Clear Marketable Title Deed | 30-year verified ownership history | 100% Clear Title
+Nil Encumbrance Certificate (EC) | Form 15 verified up-to-date | Available</textarea>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <button type="button" class="hpp-btn-outline" data-close-modal="modal-project">Cancel</button>
+                    <button type="submit" class="hpp-btn-gold"><i class="fa-solid fa-save"></i> Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CREATE ALBUM -->
+    <div class="hpp-modal-backdrop" id="modal-album">
+        <div class="hpp-modal-box" style="max-width: 520px;">
+            <div class="hpp-modal-top">
+                <h3>Create New Gallery Album</h3>
+                <button type="button" class="hpp-modal-x" data-close-modal="modal-album">&times;</button>
+            </div>
+            <form id="form-album" class="p-4">
+                <div class="mb-3">
+                    <label class="hpp-form-label">Album Name *</label>
+                    <input type="text" id="album-name" class="hpp-form-control" placeholder="e.g., Hoysala Emerald Park Photos" required />
+                </div>
+                <div class="mb-3">
+                    <label class="hpp-form-label">Subtitle / Location</label>
+                    <input type="text" id="album-subtitle" class="hpp-form-control" placeholder="e.g., Belur Road Corridor, Hassan" />
+                </div>
+                <div class="mb-3">
+                    <label class="hpp-form-label">Album Description</label>
+                    <textarea id="album-desc" class="hpp-form-control" rows="2" placeholder="Short summary of photos inside this album..."></textarea>
+                </div>
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <button type="button" class="hpp-btn-outline" data-close-modal="modal-album">Cancel</button>
+                    <button type="submit" class="hpp-btn-gold"><i class="fa-solid fa-folder-plus"></i> Create Album</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: VIEW CONTACT INQUIRY DETAILS -->
+    <div class="hpp-modal-backdrop" id="modal-contact-detail">
+        <div class="hpp-modal-box" style="max-width: 560px;">
+            <div class="hpp-modal-top">
+                <h3>Customer Inquiry Details</h3>
+                <button type="button" class="hpp-modal-x" data-close-modal="modal-contact-detail">&times;</button>
+            </div>
+            <div class="p-4" id="contact-detail-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: ADD / EDIT TESTIMONIAL -->
+    <div class="hpp-modal-backdrop" id="modal-testimonial">
+        <div class="hpp-modal-box" style="max-width: 580px;">
+            <div class="hpp-modal-top">
+                <h3 id="modal-testimonial-heading">Add Customer Testimonial</h3>
+                <button type="button" class="hpp-modal-x" data-close-modal="modal-testimonial">&times;</button>
+            </div>
+            <form id="form-testimonial" class="p-4">
+                <input type="hidden" id="testi-id" />
+                <input type="hidden" id="testi-rating" value="5" />
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="hpp-form-label">Customer Photo *</label>
+                        <div class="p-3 rounded-3 border bg-light d-flex flex-wrap align-items-center gap-3">
+                            <img id="testi-image-preview" src="images/resource/testi1-1.jpg" alt="Customer Preview" style="width: 72px; height: 72px; object-fit: cover; border-radius: 14px; border: 2px solid #dfbb42;" />
+                            <div class="flex-grow-1">
+                                <input type="file" id="testi-image-file" class="hpp-form-control mb-2" accept="image/*" />
+                                <select id="testi-image-preset" class="hpp-form-control" style="font-size: 12.5px; padding: 6px 10px;">
+                                    <option value="images/resource/testi1-1.jpg">Default Customer Photo 1</option>
+                                    <option value="images/resource/testi1-2.jpg">Default Customer Photo 2</option>
+                                    <option value="images/resource/testi1-3.jpg">Default Customer Photo 3</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Customer Name *</label>
+                        <input type="text" id="testi-name" class="hpp-form-control" placeholder="e.g., Raghavendra K" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="hpp-form-label">Location *</label>
+                        <input type="text" id="testi-location" class="hpp-form-control" placeholder="e.g., Vidhya Nagar, Hassan" required />
+                    </div>
+                    <div class="col-12">
+                        <label class="hpp-form-label">5 Star Rating *</label>
+                        <div class="d-flex align-items-center gap-2 p-2 px-3 rounded-3 border bg-light" id="testi-rating-stars">
+                            <button type="button" class="btn btn-sm p-1 border-0 hpp-star-pick-btn" data-star="1" aria-label="1 Star"><i class="fa-solid fa-star fs-5" style="color: #dfbb42;"></i></button>
+                            <button type="button" class="btn btn-sm p-1 border-0 hpp-star-pick-btn" data-star="2" aria-label="2 Stars"><i class="fa-solid fa-star fs-5" style="color: #dfbb42;"></i></button>
+                            <button type="button" class="btn btn-sm p-1 border-0 hpp-star-pick-btn" data-star="3" aria-label="3 Stars"><i class="fa-solid fa-star fs-5" style="color: #dfbb42;"></i></button>
+                            <button type="button" class="btn btn-sm p-1 border-0 hpp-star-pick-btn" data-star="4" aria-label="4 Stars"><i class="fa-solid fa-star fs-5" style="color: #dfbb42;"></i></button>
+                            <button type="button" class="btn btn-sm p-1 border-0 hpp-star-pick-btn" data-star="5" aria-label="5 Stars"><i class="fa-solid fa-star fs-5" style="color: #dfbb42;"></i></button>
+                            <span class="ms-2 small fw-semibold text-dark" id="testi-rating-label">5 / 5 Stars</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="hpp-form-label mb-0">Customer Review * (Max 130 characters)</label>
+                            <span class="badge bg-dark text-warning" id="testi-char-count">0 / 130</span>
+                        </div>
+                        <textarea id="testi-review" class="hpp-form-control" rows="3" maxlength="130" placeholder="Write a short customer review (up to 130 characters)..." required></textarea>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2 pt-3 mt-3 border-top">
+                    <button type="button" class="hpp-btn-outline" data-close-modal="modal-testimonial">Cancel</button>
+                    <button type="submit" class="hpp-btn-gold"><i class="fa-solid fa-save"></i> Save Testimonial</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: FIREBASE REALTIME SETUP -->
+    <div class="hpp-modal-backdrop" id="modal-firebase">
+        <div class="hpp-modal-box" style="max-width: 660px;">
+            <div class="hpp-modal-top">
+                <h3><i class="fa-solid fa-fire me-2" style="color: #f59e0b;"></i>Firebase Cloud Firestore Sync</h3>
+                <button type="button" class="hpp-modal-x" data-close-modal="modal-firebase">&times;</button>
+            </div>
+            <form id="form-firebase-config">
+                <div class="p-4">
+                    <div id="firebase-modal-status-banner" class="alert alert-warning py-2 px-3 small mb-3">
+                        <strong>Status:</strong> <span id="firebase-modal-status-text">Checking connection...</span>
+                    </div>
+                    <p class="small text-muted mb-2">
+                        Paste your <code>firebaseConfig</code> snippet from <strong>Firebase Console &rarr; Project Settings (&lt;/&gt; Web App)</strong> for project <code>hoysala-prime</code>, or update <a href="js/hpp-firebase-config.js" target="_blank"><code>js/hpp-firebase-config.js</code></a> directly for all visitors:
+                    </p>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small">Paste Firebase Web Config (JSON or JS <code>firebaseConfig = { ... }</code>)</label>
+                        <textarea id="firebase-config-input" class="form-control font-monospace" rows="6" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "hoysala-prime.firebaseapp.com",
+  "projectId": "hoysala-prime",
+  "storageBucket": "hoysala-prime.firebasestorage.app",
+  "messagingSenderId": "...",
+  "appId": "1:..."
+}'></textarea>
+                    </div>
+                    <div class="p-3 rounded-3 border bg-light mb-3">
+                        <div class="small fw-bold mb-1">Firestore Security Rules (Test / Public Website Read + Contact Write)</div>
+                        <pre class="mb-0 small" style="white-space: pre-wrap; font-size: 11px;">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}</pre>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center pt-2 border-top">
+                        <button type="button" class="hpp-btn-outline" id="btn-firebase-sync-now">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> Push Local Data to Firestore
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="hpp-btn-outline" data-close-modal="modal-firebase">Close</button>
+                            <button type="submit" class="hpp-btn-gold">
+                                <i class="fa-solid fa-plug"></i> Connect &amp; Sync
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="hpp-toast" id="hpp-toast">
+        <i class="fa-solid fa-circle-check" style="color: #dfbb42;"></i>
+        <span id="hpp-toast-msg">Saved!</span>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="js/hpp-firebase-config.js"></script>
+    <script src="js/hpp-store.js"></script>
+    <script src="js/hpp-admin.js"></script>
+</body>
+
+</html>
