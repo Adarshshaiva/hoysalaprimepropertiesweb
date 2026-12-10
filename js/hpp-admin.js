@@ -287,6 +287,7 @@
         tbody.innerHTML = filtered.map(c => {
             const cleanPhone = String(c.phone || "").replace(/[^0-9]/g, "");
             const waUrl = cleanPhone ? `https://wa.me/${cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone}?text=${encodeURIComponent("Hello " + c.name + ", thank you for contacting Hoysala Prime Properties regarding: " + c.subject)}` : "#";
+            const metaTags = [c.propertyType, c.plotSize, c.budget, c.city].filter(Boolean).map(v => esc(v)).join(" &bull; ");
             return `
                 <tr>
                     <td>
@@ -296,7 +297,10 @@
                     <td class="fw-semibold">${esc(c.name)}</td>
                     <td>${c.phone ? `<a href="tel:${esc(c.phone)}" class="text-decoration-none fw-semibold text-dark">${esc(c.phone)}</a>` : "-"}</td>
                     <td>${c.email ? `<a href="mailto:${esc(c.email)}" class="text-decoration-none text-muted">${esc(c.email)}</a>` : "-"}</td>
-                    <td class="fw-semibold">${esc(c.subject)}</td>
+                    <td>
+                        <div class="fw-semibold">${esc(c.subject)}</div>
+                        ${metaTags ? `<div class="small text-muted mt-1">${metaTags}</div>` : ""}
+                    </td>
                     <td><div class="hpp-msg-preview" title="${esc(c.message)}">${esc(c.message)}</div></td>
                     <td><span class="badge bg-light text-dark border">${esc(c.source)}</span></td>
                     <td>
@@ -693,6 +697,10 @@
                 <div class="mb-2"><strong>Name:</strong> ${esc(c.name)}</div>
                 <div class="mb-2"><strong>Phone:</strong> ${esc(c.phone || "-")}</div>
                 <div class="mb-2"><strong>Email:</strong> ${esc(c.email || "-")}</div>
+                ${c.city ? `<div class="mb-2"><strong>City / Location:</strong> ${esc(c.city)}</div>` : ""}
+                ${c.propertyType ? `<div class="mb-2"><strong>Property Type:</strong> ${esc(c.propertyType)}</div>` : ""}
+                ${c.plotSize ? `<div class="mb-2"><strong>Preferred Plot Size:</strong> ${esc(c.plotSize)}</div>` : ""}
+                ${c.budget ? `<div class="mb-2"><strong>Budget Range:</strong> ${esc(c.budget)}</div>` : ""}
                 <div class="mb-3"><strong>Subject:</strong> ${esc(c.subject)}</div>
                 <div class="p-3 rounded-3 border bg-light mb-3">
                     <div class="small fw-bold text-muted mb-1">CUSTOMER MESSAGE</div>
@@ -1004,13 +1012,17 @@
             alert("No contact inquiries to export.");
             return;
         }
-        const headers = ["ID", "Date", "Name", "Phone", "Email", "Subject", "Message", "Source", "Status"];
+        const headers = ["ID", "Date", "Name", "Phone", "Email", "City", "Property Type", "Plot Size", "Budget", "Subject", "Message", "Source", "Status"];
         const rows = contacts.map(c => [
             c.id,
             c.submittedAt,
             c.name,
             c.phone,
             c.email,
+            c.city || "",
+            c.propertyType || "",
+            c.plotSize || "",
+            c.budget || "",
             c.subject,
             c.message,
             c.source,

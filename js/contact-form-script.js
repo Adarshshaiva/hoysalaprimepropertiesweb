@@ -7,6 +7,10 @@
         const name = ($f.find('[name="form_name"], [name="name"]').val() || "").trim();
         const email = ($f.find('[name="form_email"]').val() || "").trim();
         const phone = ($f.find('[name="form_phone"], [name="tel"]').val() || "").trim();
+        const city = ($f.find('[name="form_city"], [name="city"]').val() || "").trim();
+        const propertyType = ($f.find('[name="form_property_type"], [name="propertyType"]').val() || "").trim();
+        const plotSize = ($f.find('[name="form_plot_size"], [name="plotSize"]').val() || "").trim();
+        const budget = ($f.find('[name="form_budget"], [name="budget"]').val() || "").trim();
         const subject = ($f.find('[name="form_subject"], [name="subject"]').val() || "").trim();
         const message = ($f.find('[name="form_message"]').val() || "").trim();
 
@@ -14,6 +18,10 @@
             name: name,
             email: email,
             phone: phone,
+            city: city,
+            propertyType: propertyType,
+            plotSize: plotSize,
+            budget: budget,
             subject: subject,
             message: message,
             source: sourceLabel
