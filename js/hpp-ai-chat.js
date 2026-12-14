@@ -11,7 +11,7 @@
         name: "Hoysala Prime Properties (HPP)",
         phone: "+91 78996 97494",
         phoneRaw: "917899697494",
-        address: "Near Christ School, Opp. Christ School Road, Vidhya Nagar, Hassan, Karnataka 573201",
+        address: "MG Road, Vidya Nagar, Hassan, Karnataka 573201",
         hours: "Monday – Saturday: 9:30 AM – 7:00 PM, Sunday: By Appointment (Site Visits Active)",
         regions: "Hassan, Bengaluru, Mysuru, and high-growth Karnataka corridors",
         offerings: "Approved residential plots, gated community layouts, luxury villas, commercial land, and high-appreciation real estate investments"
@@ -33,7 +33,7 @@
 
         // 3. Address / Location / Office / Where
         if (text.includes("address") || text.includes("location") || text.includes("office") || text.includes("where") || text.includes("map") || text.includes("visit us")) {
-            return `📍 <strong>Our Office Address:</strong><br>${HPP_INFO.address}.<br><br>We are centrally located in Vidhya Nagar, Hassan. Feel free to drop by or call us at <strong>+91 78996 97494</strong> to schedule a meeting.`;
+            return `📍 <strong>Our Office Address:</strong><br>${HPP_INFO.address}.<br><br>We are centrally located on MG Road, Vidya Nagar, Hassan. Feel free to drop by or call us at <strong>+91 78996 97494</strong> to schedule a meeting.`;
         }
 
         // 4. Plots / Layouts / Properties / Available / Sites
@@ -120,12 +120,12 @@
                 <span class="hpp-wa-tooltip">Chat on WhatsApp</span>
             </a>
 
-            <!-- "Ask HPP" Pill Button (Voice & AI Chat Trigger) -->
-            <button id="hpp-ask-pill" class="hpp-ask-pill-btn" aria-label="Open Ask HPP AI Assistant">
+            <!-- Animated AI Chatbot Trigger -->
+            <button id="hpp-ask-pill" class="hpp-ask-pill-btn" aria-label="Open HPP AI Assistant" title="Chat with HPP AI Assistant">
+                <span class="hpp-bot-hi-bubble" aria-hidden="true">Hi! <span class="hpp-hi-hand">&#128075;</span></span>
                 <div class="hpp-ask-pill-avatar">
-                    <img src="images/resource/hpp-avatar-transparent.png" alt="HPP AI Advisor">
+                    <img src="images/icons/hpp-chatbot.png" alt="HPP AI Chatbot" class="hpp-bot-img">
                 </div>
-                <span class="hpp-ask-pill-text">Ask HPP</span>
             </button>
         `;
 
@@ -140,7 +140,7 @@
             <div class="hpp-chat-header">
                 <div class="hpp-chat-header-info">
                     <div class="hpp-chat-header-avatar">
-                        <img src="images/resource/hpp-avatar-transparent.png" alt="HPP Advisor">
+                        <img src="images/icons/hpp-chatbot.png" alt="HPP Advisor">
                         <span class="hpp-online-badge"></span>
                     </div>
                     <div class="hpp-chat-title-group">
